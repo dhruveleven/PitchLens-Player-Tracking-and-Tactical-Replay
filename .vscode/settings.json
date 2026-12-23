@@ -1,0 +1,12 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/.venv/Scripts/python.exe",
+  "python.testing.pytestEnabled": true,
+  "python.testing.pytestArgs": [
+    "pipeline"
+  ],
+  "files.watcherExclude": {
+    "**/data/**": true,
+    "**/runs/**": true,
+    "**/.venv/**": true
+  }
+}

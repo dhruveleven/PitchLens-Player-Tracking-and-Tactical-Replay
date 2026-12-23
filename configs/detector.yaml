@@ -1,0 +1,43 @@
+# Paths are relative to the repository root.
+data_dir: data
+runs_dir: runs
+seed: 0
+
+datasets:
+  players:
+    repo: martinjolif/football-player-detection
+    revision: e8b8cea002692efd74c945fcdad63e729adc5671
+    names: [ball, goalkeeper, player, referee]
+  ball:
+    repo: martinjolif/football-ball-detection
+    revision: 1341bc97314029853764141e6f9fffca1fed8bd8
+    names: [ball]
+
+# Source clips held out from training, shared by both datasets. The published
+# splits put the same clips in train and test, so they are not used. These
+# clips are from stadiums that, judged by eye, do not appear in training.
+splits:
+  val: ["121364", "a9f16c"]
+  test: ["08fd33", "744b27", "c01561"]
+
+train:
+  base_weights: yolo11s.pt
+  epochs: 100
+  patience: 25      # stop early when validation stops improving
+  imgsz: 1280       # the ball is only a few pixels wide, so keep this high
+  batch: 4
+  workers: 4
+
+# Second dataset. Only sampled frames are fetched from the archives, not all 21 GB.
+# Splits are by match: games 2, 4, 6 and 9 train, and no game is in two splits.
+soccernet:
+  repo: SoccerNet/SN-GSR-2025
+  revision: ce84ee7d9acb2f9fe999ceed2b38e303ffa5efb9
+  archives: [train, valid]
+  splits:
+    val: ["3"]
+    test: ["5"]
+  every:              # keep one frame in this many (the video is 25 fps)
+    train: 25
+    val: 100
+    test: 50
