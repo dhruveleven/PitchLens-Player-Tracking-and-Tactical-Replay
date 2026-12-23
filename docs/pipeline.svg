@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 976 148" width="976" height="148" role="img" aria-label="Pipeline: match video and detection are built. Tracking and teams, pitch mapping, metrics, JSON export and web replay are planned." font-family="Segoe UI, Helvetica, Arial, sans-serif">
+<rect width="976" height="148" rx="10" fill="#ffffff" stroke="#d1d5db"/>
+<rect x="24" y="24" width="112" height="64" rx="8" fill="#1f7a3d" stroke="#14532d"/>
+<text x="80" y="52" text-anchor="middle" font-size="15" font-weight="600" fill="#ffffff">Match</text>
+<text x="80" y="71" text-anchor="middle" font-size="15" font-weight="600" fill="#ffffff">video</text>
+<path d="M140 56h12m-5-5l5 5l-5 5" fill="none" stroke="#6b7280" stroke-width="2"/>
+<rect x="160" y="24" width="112" height="64" rx="8" fill="#1f7a3d" stroke="#14532d"/>
+<text x="216" y="61" text-anchor="middle" font-size="15" font-weight="600" fill="#ffffff">Detection</text>
+<path d="M276 56h12m-5-5l5 5l-5 5" fill="none" stroke="#6b7280" stroke-width="2"/>
+<rect x="296" y="24" width="112" height="64" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-dasharray="5 4"/>
+<text x="352" y="52" text-anchor="middle" font-size="15" font-weight="600" fill="#111827">Tracking</text>
+<text x="352" y="71" text-anchor="middle" font-size="15" font-weight="600" fill="#111827">and teams</text>
+<path d="M412 56h12m-5-5l5 5l-5 5" fill="none" stroke="#6b7280" stroke-width="2"/>
+<rect x="432" y="24" width="112" height="64" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-dasharray="5 4"/>
+<text x="488" y="52" text-anchor="middle" font-size="15" font-weight="600" fill="#111827">Pitch</text>
+<text x="488" y="71" text-anchor="middle" font-size="15" font-weight="600" fill="#111827">mapping</text>
+<path d="M548 56h12m-5-5l5 5l-5 5" fill="none" stroke="#6b7280" stroke-width="2"/>
+<rect x="568" y="24" width="112" height="64" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-dasharray="5 4"/>
+<text x="624" y="61" text-anchor="middle" font-size="15" font-weight="600" fill="#111827">Metrics</text>
+<path d="M684 56h12m-5-5l5 5l-5 5" fill="none" stroke="#6b7280" stroke-width="2"/>
+<rect x="704" y="24" width="112" height="64" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-dasharray="5 4"/>
+<text x="760" y="52" text-anchor="middle" font-size="15" font-weight="600" fill="#111827">JSON</text>
+<text x="760" y="71" text-anchor="middle" font-size="15" font-weight="600" fill="#111827">export</text>
+<path d="M820 56h12m-5-5l5 5l-5 5" fill="none" stroke="#6b7280" stroke-width="2"/>
+<rect x="840" y="24" width="112" height="64" rx="8" fill="#f3f4f6" stroke="#6b7280" stroke-dasharray="5 4"/>
+<text x="896" y="52" text-anchor="middle" font-size="15" font-weight="600" fill="#111827">Web</text>
+<text x="896" y="71" text-anchor="middle" font-size="15" font-weight="600" fill="#111827">replay</text>
+<rect x="24" y="110" width="16" height="16" rx="3" fill="#1f7a3d"/><text x="48" y="123" font-size="14" fill="#111827">Built</text><rect x="104" y="110" width="16" height="16" rx="3" fill="#f3f4f6" stroke="#6b7280" stroke-dasharray="3 2"/><text x="128" y="123" font-size="14" fill="#111827">Planned</text></svg>

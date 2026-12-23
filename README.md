@@ -21,21 +21,7 @@ the replay viewer are designed but not built yet. Everything below is marked as 
 
 ## Pipeline
 
-```mermaid
-flowchart LR
-    A[Match video] --> B[Detection]
-    B --> C[Tracking and teams]
-    C --> D[Pitch mapping]
-    D --> E[Metrics]
-    E --> F[JSON export]
-    F --> G[Web replay]
-    classDef done fill:#1f7a3d,stroke:#14532d,color:#ffffff
-    classDef planned fill:#e5e7eb,stroke:#6b7280,color:#111827,stroke-dasharray:5 4
-    class A,B done
-    class C,D,E,F,G planned
-```
-
-Green is built, grey is planned.
+![Pipeline: match video and detection are built. Tracking and teams, pitch mapping, metrics, JSON export and web replay are planned.](docs/pipeline.svg)
 
 | Stage | Approach | Status |
 |---|---|---|
