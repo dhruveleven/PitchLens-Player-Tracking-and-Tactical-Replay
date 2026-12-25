@@ -41,3 +41,27 @@ soccernet:
     train: 25
     val: 100
     test: 50
+
+# Turning detections into tracks, on the first-round models.
+tracking:
+  tracker:                  # BoT-SORT, passed to Ultralytics as is
+    tracker_type: botsort
+    track_high_thresh: 0.3  # first matching pass
+    track_low_thresh: 0.1   # second pass, to hold on to half-hidden people
+    new_track_thresh: 0.4   # confidence needed to start a new ID
+    track_buffer: 30        # frames a lost ID is remembered
+    match_thresh: 0.8
+    fuse_score: true
+    gmc_method: sparseOptFlow
+    proximity_thresh: 0.5
+    appearance_thresh: 0.8
+    with_reid: false
+    model: auto
+  min_track_seconds: 0.4    # shorter tracks are dropped as noise
+  cut_similarity: 0.5       # colour histogram match below this is a camera cut
+  ball:
+    min_conf: 0.15
+    max_gap_seconds: 0.5    # longer gaps stay empty instead of being guessed
+    max_speed: 1.0          # frame widths per second, after removing camera movement
+    min_path_score: 1.0     # summed confidence a ball path needs to be kept
+    still_weight: 0.3       # a ball that stays put counts less, because spare balls and bottles do

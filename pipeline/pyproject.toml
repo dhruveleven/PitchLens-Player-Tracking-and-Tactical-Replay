@@ -5,12 +5,13 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "pitchlens"
 version = "0.1.0"
-description = "Football player, goalkeeper, referee and ball detection, trained on open data"
+description = "Football player, goalkeeper, referee and ball detection and tracking, trained on open data"
 requires-python = ">=3.11"
 dependencies = [
     "ultralytics==8.4.244",
     "huggingface_hub>=0.34,<2",
     "httpx>=0.28,<1",
+    "lap>=0.5.12,<1",
     "pyyaml>=6",
 ]
 

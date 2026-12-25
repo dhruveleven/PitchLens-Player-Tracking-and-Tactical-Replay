@@ -85,6 +85,23 @@
       "problemMatcher": []
     },
     {
+      "label": "5. Track my clips",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": [
+        "pipeline/scripts/track.py",
+        "clips"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      },
+      "problemMatcher": []
+    },
+    {
       "label": "Resume players training",
       "type": "process",
       "command": "${workspaceFolder}/.venv/Scripts/python.exe",

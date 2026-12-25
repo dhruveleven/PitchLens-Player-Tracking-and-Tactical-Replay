@@ -3,8 +3,9 @@
 PitchLens aims to turn single-camera football footage into player positions in metres, tactical metrics and an
 interactive 2D replay in the browser.
 
-**Status (December 2026):** the detection stage is built, trained and evaluated. Tracking, pitch mapping, metrics and
-the replay viewer are designed but not built yet. Everything below is marked as done or planned.
+**Status (December 2026):** detection is built, trained and evaluated. Tracking is built and checked by eye, but not
+scored yet. Teams, pitch mapping, metrics and the replay viewer are designed but not built.
+Everything below is marked as done or planned.
 
 ## Scope
 
@@ -21,12 +22,12 @@ the replay viewer are designed but not built yet. Everything below is marked as 
 
 ## Pipeline
 
-![Pipeline: match video and detection are built. Tracking and teams, pitch mapping, metrics, JSON export and web replay are planned.](docs/pipeline.svg)
+![Pipeline: match video, detection and tracking are built. Teams and pitch mapping, metrics, JSON export and web replay are planned.](docs/pipeline.svg)
 
 | Stage | Approach | Status |
 |---|---|---|
 | Detection | Two fine-tuned YOLO11s models at 1280 px: one for people and roles, one for the ball | Done |
-| Tracking | ByteTrack, with a role vote over each track and handling for camera cuts | Planned |
+| Tracking | BoT-SORT (ByteTrack plus camera motion), a role vote over each track, and a single cleaned-up ball path | Built, not scored |
 | Teams | Clustering shirt colours from torso crops | Planned |
 | Pitch mapping | Homography from marked pitch points first, then from detected pitch keypoints | Planned |
 | Metrics | Distance, speed, sprints, heatmaps, team shape, space control, possession | Planned |
@@ -74,7 +75,8 @@ The published splits of the German datasets put frames from the same clips in bo
 re-splits them by source clip, with held-out stadiums, and keeps SoccerNet splits separate by match.
 
 ## Limitations
-- No tracking, metre positions or tactical metrics exist yet.
+- No metre positions or tactical metrics exist yet, and tracking accuracy has not been measured.
+- A person who leaves the picture and returns gets a new ID.
 - The first models learned from one league and one camera style.
 - Each training image for the ball contains a ball, so the model can report one when none is visible. White boots and
   small pitch-side objects have been mistaken for it.
@@ -86,7 +88,8 @@ re-splits them by source clip, with held-out stadiums, and keeps SoccerNet split
 - [x] Leak-free data splits, training, evaluation and video inference for detection
 - [x] Second dataset from SoccerNet: four matches for training, one for validation, one for test
 - [ ] Retrain both detectors on the combined data and compare on both test sets
-- [ ] Tracking, team assignment and pitch mapping from marked points
+- [x] Tracking with stable roles, and ball clean-up
+- [ ] Team assignment, and pitch mapping from marked points
 - [ ] JSON schema and export, with a first web replay
 - [ ] Metrics in metres, with player and team views
 - [ ] Automatic pitch mapping from detected keypoints
@@ -108,11 +111,13 @@ python -m venv .venv
 .venv\Scripts\python pipeline\scripts\train.py ball
 .venv\Scripts\python pipeline\scripts\evaluate.py
 .venv\Scripts\python pipeline\scripts\predict.py path\to\clip.mp4
+.venv\Scripts\python pipeline\scripts\track.py path\to\clip.mp4
 ```
 
 Run the tests with `.venv\Scripts\python -m pytest pipeline`. Settings are in
 [configs/detector.yaml](configs/detector.yaml), and [docs/training.md](docs/training.md) covers the datasets, splits
-and training in detail.
+and training in detail. [docs/tracking.md](docs/tracking.md) explains
+the tracking stage.
 
 ```
 configs/    data, split and training settings
