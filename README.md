@@ -4,7 +4,8 @@ PitchLens aims to turn single-camera football footage into player positions in m
 interactive 2D replay in the browser.
 
 **Status (December 2026):** detection is built, trained and evaluated. Tracking and team colours are built and
-checked by eye, but not scored yet. Pitch mapping, metrics and the replay viewer are designed but not built.
+checked by eye, but not scored yet. Pitch mapping works from hand-marked points and has been measured in metres on one clip and checked by eye on three more.
+Metrics and the replay viewer are designed but not built.
 Everything below is marked as done or planned.
 
 ## Scope
@@ -22,14 +23,14 @@ Everything below is marked as done or planned.
 
 ## Pipeline
 
-![Pipeline: match video, detection, tracking and teams are built. Pitch mapping, metrics, JSON export and web replay are planned.](docs/pipeline.svg)
+![Pipeline: match video, detection, tracking, teams and pitch mapping are built. Metrics, JSON export and web replay are planned.](docs/pipeline.svg)
 
 | Stage | Approach | Status |
 |---|---|---|
 | Detection | Two fine-tuned YOLO11s models at 1280 px: one for people and roles, one for the ball | Done |
 | Tracking | BoT-SORT (ByteTrack plus camera motion), a role vote over each track, and a single cleaned-up ball path | Built, not scored |
 | Teams | KMeans on shirt colours, sampled over each track, leaving out anyone who matches neither team | Built, not scored |
-| Pitch mapping | Homography from marked pitch points first, then from detected pitch keypoints | Planned |
+| Pitch mapping | Homography from points marked on one frame, carried along with optical flow and corrected on the painted lines | Built, checked on four clips |
 | Metrics | Distance, speed, sprints, heatmaps, team shape, space control, possession | Planned |
 | Export | Versioned JSON, so the viewer never runs a model | Planned |
 | Viewer | Next.js and Canvas, video and pitch in sync, usable on mobile | Planned |
@@ -75,7 +76,8 @@ The published splits of the German datasets put frames from the same clips in bo
 re-splits them by source clip, with held-out stadiums, and keeps SoccerNet splits separate by match.
 
 ## Limitations
-- No metre positions or tactical metrics exist yet, and tracking accuracy has not been measured.
+- No tactical metrics exist yet, and tracking accuracy has not been measured.
+- Pitch mapping needs a few clicks per clip, assumes a 105 x 68 m pitch, and has been measured in metres on one clip and checked by eye on three more.
 - A person who leaves the picture and returns gets a new ID.
 - The first models learned from one league and one camera style.
 - Each training image for the ball contains a ball, so the model can report one when none is visible. White boots and
@@ -90,7 +92,7 @@ re-splits them by source clip, with held-out stadiums, and keeps SoccerNet split
 - [ ] Retrain both detectors on the combined data and compare on both test sets
 - [x] Tracking with stable roles, and ball clean-up
 - [x] Team assignment from shirt colours
-- [ ] Pitch mapping from marked points
+- [x] Pitch mapping from marked points
 - [ ] JSON schema and export, with a first web replay
 - [ ] Metrics in metres, with player and team views
 - [ ] Automatic pitch mapping from detected keypoints
@@ -113,15 +115,17 @@ python -m venv .venv
 .venv\Scripts\python pipeline\scripts\evaluate.py
 .venv\Scripts\python pipeline\scripts\predict.py path\to\clip.mp4
 .venv\Scripts\python pipeline\scripts\track.py path\to\clip.mp4
+.venv\Scripts\python pipeline\scripts\mark_pitch.py path\to\clip.mp4
+.venv\Scripts\python pipeline\scripts\map_pitch.py path\to\clip.mp4
 ```
 
 Run the tests with `.venv\Scripts\python -m pytest pipeline`. Settings are in
 [configs/detector.yaml](configs/detector.yaml), and [docs/training.md](docs/training.md) covers the datasets, splits
 and training in detail. [docs/tracking.md](docs/tracking.md) explains
-the tracking and team stages.
+the tracking and team stages, and [docs/pitch_mapping.md](docs/pitch_mapping.md) the step to metres.
 
 ```
-configs/    data, split and training settings
+configs/    data, split and training settings, and marked pitch points
 docs/       training and dataset notes
 pipeline/   Python package, command-line scripts and tests
 ```

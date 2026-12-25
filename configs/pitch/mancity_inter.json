@@ -1,0 +1,59 @@
+{
+  "clip": "mancity_inter.mp4",
+  "frames": {
+    "450": {
+      "halfway far": [
+        162.0,
+        368.0
+      ],
+      "halfway near": [
+        184.0,
+        1035.0
+      ],
+      "circle far": [
+        168.0,
+        505.0
+      ],
+      "circle near": [
+        175.0,
+        660.0
+      ],
+      "centre spot": [
+        172.0,
+        571.0
+      ],
+      "right corner far": [
+        1631.0,
+        325.0
+      ],
+      "right box front far": [
+        1313.0,
+        399.0
+      ],
+      "right box goal line far": [
+        1799.0,
+        384.0
+      ],
+      "right goal area front far": [
+        1787.0,
+        447.0
+      ],
+      "right arc far": [
+        1449.0,
+        470.0
+      ],
+      "right box front near": [
+        1895.0,
+        704.0
+      ],
+      "right arc near": [
+        1648.0,
+        577.0
+      ],
+      "right penalty spot": [
+        1737.0,
+        513.0
+      ]
+    }
+  }
+}

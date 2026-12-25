@@ -102,6 +102,42 @@
       "problemMatcher": []
     },
     {
+      "label": "6. Mark the pitch on a clip",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": [
+        "pipeline/scripts/mark_pitch.py",
+        "${input:clip}",
+        "--seconds",
+        "${input:seconds}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "7. Map a clip to the pitch",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/Scripts/python.exe",
+      "args": [
+        "pipeline/scripts/map_pitch.py",
+        "${input:clip}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      },
+      "problemMatcher": []
+    },
+    {
       "label": "Resume players training",
       "type": "process",
       "command": "${workspaceFolder}/.venv/Scripts/python.exe",
@@ -279,6 +315,20 @@
         "panel": "dedicated"
       },
       "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "clip",
+      "type": "promptString",
+      "description": "Clip to use",
+      "default": "clips/psg_bayern_2.mp4"
+    },
+    {
+      "id": "seconds",
+      "type": "promptString",
+      "description": "Moment to mark, in seconds. Choose one with many lines in view",
+      "default": "0"
     }
   ]
 }

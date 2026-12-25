@@ -1,0 +1,109 @@
+{
+  "clip": "psg_bayern_2.mp4",
+  "frames": {
+    "0": {
+      "halfway far": [
+        157,
+        291
+      ],
+      "halfway near": [
+        268,
+        989
+      ],
+      "circle far": [
+        181,
+        424
+      ],
+      "circle near": [
+        207,
+        579
+      ],
+      "right corner far": [
+        1268,
+        222
+      ],
+      "right box front far": [
+        1063,
+        295
+      ],
+      "right box front near": [
+        1590,
+        552
+      ],
+      "right goal area front far": [
+        1420,
+        322
+      ],
+      "right goal area front near": [
+        1698,
+        425
+      ],
+      "right arc far": [
+        1182,
+        353
+      ],
+      "right arc near": [
+        1363,
+        442
+      ],
+      "right goal area goal line far": [
+        1535,
+        312
+      ],
+      "right goal area goal line near": [
+        1840,
+        410
+      ],
+      "right box goal line far": [
+        1398,
+        268
+      ]
+    },
+    "600": {
+      "left corner far": [
+        607,
+        281
+      ],
+      "left box front far": [
+        818,
+        347
+      ],
+      "left box front near": [
+        332,
+        617
+      ],
+      "left goal area front far": [
+        471,
+        382
+      ],
+      "left goal area front near": [
+        207,
+        492
+      ],
+      "left arc far": [
+        711,
+        407
+      ],
+      "left arc near": [
+        541,
+        500
+      ],
+      "halfway far": [
+        1677,
+        322
+      ],
+      "halfway near": [
+        1669,
+        1001
+      ],
+      "circle near": [
+        1672,
+        601
+      ],
+      "circle far": [
+        1675,
+        447
+      ]
+    }
+  }
+}

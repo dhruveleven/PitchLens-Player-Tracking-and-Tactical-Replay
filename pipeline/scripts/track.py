@@ -3,8 +3,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import shutil
-import subprocess
 from collections import Counter, defaultdict
 from dataclasses import replace
 from pathlib import Path
@@ -21,8 +19,8 @@ from pitchlens.tracks import (
     Ball, Person, ball_path, beyond, colour_signature, cumulative_warps, is_cut, near_pitch, near_touchline,
     pitch_outline, resting, settle_people,
 )
+from pitchlens.video import VIDEO_TYPES, frames_of, save_video
 
-VIDEO_TYPES = {".mp4", ".mkv", ".mov", ".avi", ".webm"}
 # BGR
 COLOURS = {"player": (255, 160, 40), "goalkeeper": (60, 200, 60), "referee": (40, 40, 230)}
 BALL, ESTIMATED = (0, 230, 255), (255, 255, 255)
@@ -42,18 +40,6 @@ class CameraTracker(BOTSORT):
             return self.step
 
         self.gmc.apply = apply
-
-
-def frames_of(clip: Path, limit: int | None):
-    video = cv2.VideoCapture(str(clip))
-    n = 0
-    while limit is None or n < limit:
-        ok, frame = video.read()
-        if not ok:
-            break
-        yield frame
-        n += 1
-    video.release()
 
 
 def observe(clip: Path, limit: int | None, players: YOLO, ball: YOLO, imgsz: int, cfg: dict) -> dict:
@@ -151,23 +137,12 @@ def draw(frame: np.ndarray, people: list[Person], ball: Ball | None, teams: list
 
 
 def write_video(clip: Path, out: Path, fps: float, people: list, balls: list, teams: list) -> None:
-    raw, writer = out.with_suffix(".raw.mp4"), None
-    for frame, p, b in zip(frames_of(clip, len(people)), people, balls):
-        if writer is None:
-            writer = cv2.VideoWriter(str(raw), cv2.VideoWriter_fourcc(*"mp4v"), fps, frame.shape[1::-1])
-        draw(frame, p, b, teams)
-        writer.write(frame)
-    writer.release()
-    # OpenCV's codec does not play in browsers or VS Code, so convert when possible.
-    if shutil.which("ffmpeg"):
-        subprocess.run(
-            ["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw), "-c:v", "libx264", "-pix_fmt", "yuv420p",
-             "-vf", "pad=ceil(iw/2)*2:ceil(ih/2)*2", str(out)],
-            check=True,
-        )
-        raw.unlink()
-    else:
-        raw.replace(out)
+    def drawn():
+        for frame, p, b in zip(frames_of(clip, len(people)), people, balls):
+            draw(frame, p, b, teams)
+            yield frame
+
+    save_video(out, drawn(), fps)
 
 
 def track(clip: Path, out_dir: Path, players: YOLO, ball: YOLO, imgsz: int, cfg: dict, seconds: float | None) -> None:

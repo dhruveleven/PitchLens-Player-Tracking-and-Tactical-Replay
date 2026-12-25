@@ -1,0 +1,71 @@
+{
+  "clip": "mancity_spurs_1.mp4",
+  "frames": {
+    "125": {
+      "halfway far": [
+        460.0,
+        163.0
+      ],
+      "halfway near": [
+        535.0,
+        919.0
+      ],
+      "circle far": [
+        480.0,
+        336.0
+      ],
+      "circle near": [
+        499.0,
+        516.0
+      ],
+      "centre spot": [
+        488.0,
+        414.0
+      ],
+      "right corner far": [
+        1465.0,
+        96.0
+      ],
+      "right box front far": [
+        1247.0,
+        197.0
+      ],
+      "right box goal line far": [
+        1576.0,
+        169.0
+      ],
+      "right goal area front far": [
+        1569.0,
+        247.0
+      ],
+      "right goal area goal line far": [
+        1684.0,
+        238.0
+      ],
+      "right arc far": [
+        1337.0,
+        283.0
+      ],
+      "right box front near": [
+        1624.0,
+        549.0
+      ],
+      "right goal area front near": [
+        1779.0,
+        395.0
+      ],
+      "right goal area goal line near": [
+        1916.0,
+        382.0
+      ],
+      "right arc near": [
+        1469.0,
+        405.0
+      ],
+      "right penalty spot": [
+        1529.0,
+        327.0
+      ]
+    }
+  }
+}
