@@ -3,8 +3,8 @@
 PitchLens aims to turn single-camera football footage into player positions in metres, tactical metrics and an
 interactive 2D replay in the browser.
 
-**Status (December 2026):** detection is built, trained and evaluated. Tracking is built and checked by eye, but not
-scored yet. Teams, pitch mapping, metrics and the replay viewer are designed but not built.
+**Status (December 2026):** detection is built, trained and evaluated. Tracking and team colours are built and
+checked by eye, but not scored yet. Pitch mapping, metrics and the replay viewer are designed but not built.
 Everything below is marked as done or planned.
 
 ## Scope
@@ -22,13 +22,13 @@ Everything below is marked as done or planned.
 
 ## Pipeline
 
-![Pipeline: match video, detection and tracking are built. Teams and pitch mapping, metrics, JSON export and web replay are planned.](docs/pipeline.svg)
+![Pipeline: match video, detection, tracking and teams are built. Pitch mapping, metrics, JSON export and web replay are planned.](docs/pipeline.svg)
 
 | Stage | Approach | Status |
 |---|---|---|
 | Detection | Two fine-tuned YOLO11s models at 1280 px: one for people and roles, one for the ball | Done |
 | Tracking | BoT-SORT (ByteTrack plus camera motion), a role vote over each track, and a single cleaned-up ball path | Built, not scored |
-| Teams | Clustering shirt colours from torso crops | Planned |
+| Teams | KMeans on shirt colours, sampled over each track, leaving out anyone who matches neither team | Built, not scored |
 | Pitch mapping | Homography from marked pitch points first, then from detected pitch keypoints | Planned |
 | Metrics | Distance, speed, sprints, heatmaps, team shape, space control, possession | Planned |
 | Export | Versioned JSON, so the viewer never runs a model | Planned |
@@ -89,7 +89,8 @@ re-splits them by source clip, with held-out stadiums, and keeps SoccerNet split
 - [x] Second dataset from SoccerNet: four matches for training, one for validation, one for test
 - [ ] Retrain both detectors on the combined data and compare on both test sets
 - [x] Tracking with stable roles, and ball clean-up
-- [ ] Team assignment, and pitch mapping from marked points
+- [x] Team assignment from shirt colours
+- [ ] Pitch mapping from marked points
 - [ ] JSON schema and export, with a first web replay
 - [ ] Metrics in metres, with player and team views
 - [ ] Automatic pitch mapping from detected keypoints
@@ -117,7 +118,7 @@ python -m venv .venv
 Run the tests with `.venv\Scripts\python -m pytest pipeline`. Settings are in
 [configs/detector.yaml](configs/detector.yaml), and [docs/training.md](docs/training.md) covers the datasets, splits
 and training in detail. [docs/tracking.md](docs/tracking.md) explains
-the tracking stage.
+the tracking and team stages.
 
 ```
 configs/    data, split and training settings

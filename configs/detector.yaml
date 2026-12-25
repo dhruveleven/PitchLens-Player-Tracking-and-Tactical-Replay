@@ -65,3 +65,6 @@ tracking:
     max_speed: 1.0          # frame widths per second, after removing camera movement
     min_path_score: 1.0     # summed confidence a ball path needs to be kept
     still_weight: 0.3       # a ball that stays put counts less, because spare balls and bottles do
+  teams:
+    every: 5                # sample shirt colours in one frame of this many
+    max_distance: 25        # CIELAB distance from both teams that leaves a player without one

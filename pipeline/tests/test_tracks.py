@@ -97,10 +97,10 @@ def test_moving_ball_beats_a_spare_ball_that_never_moves():
     assert all(ball_path(alone, warps, shots, 5, 10.0, 1.0, [[True]] * 20, still_weight=0.3))
 
 
-def test_players_beyond_the_touchline_are_dropped_but_referees_stay():
+def test_players_off_the_pitch_are_dropped_but_referees_stay():
     people = [Person(1, "player", 0.9, (0, 80, 10, 100)), Person(2, "player", 0.9, (0, 180, 10, 200)),
               Person(3, "referee", 0.9, (50, 180, 60, 200))]
-    assert [p.track for p in settle_people([people], 1, [(0.0, 150.0)])[0]] == [1, 3]
+    assert [p.track for p in settle_people([people], 1, [[False, True, True]])[0]] == [1, 3]
 
 
 def test_near_touchline_is_found_and_dashes_are_not():
@@ -112,3 +112,10 @@ def test_near_touchline_is_found_and_dashes_are_not():
     cv2.line(frame, (0, 380), (959, 400), (255, 255, 255), 3)
     slope, start = near_touchline(frame)
     assert slope * 480 + start == pytest.approx(390, abs=4)
+
+
+def test_halfway_line_does_not_cut_the_pitch_in_two():
+    frame = scene()
+    cv2.line(frame, (600, 200), (640, 450), (255, 255, 255), 14)
+    outline = pitch_outline(frame)
+    assert near_pitch(outline, 100, 300, 0) and near_pitch(outline, 900, 300, 0)

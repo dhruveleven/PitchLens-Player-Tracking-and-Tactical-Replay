@@ -15,6 +15,7 @@ class Person:
     role: str
     conf: float
     box: tuple[float, float, float, float]  # x1, y1, x2, y2 in pixels
+    team: int | None = None  # 0 or 1, for players only
 
 
 @dataclass(frozen=True)
@@ -33,23 +34,23 @@ def beyond(line: tuple[float, float] | None, x: float, y: float, margin: float =
 def settle_people(
     frames: Sequence[Sequence[Person]],
     min_frames: int,
-    touchlines: Sequence[tuple[float, float] | None] | None = None,
-    margin: float = 0.0,
+    off_pitch: Sequence[Sequence[bool]] | None = None,
 ) -> list[list[Person]]:
     """Give each track its confidence-weighted majority role, and drop tracks that are not people in the game.
 
-    That means very short tracks, and "players" who spend most of their time beyond the near
-    touchline: coaches, substitutes and equipment. Referees may stand there, so they are kept.
+    That means very short tracks, and "players" who are off the pitch most of the time: coaches,
+    substitutes, stewards and equipment. Referees may stand there, so they are kept.
+    `off_pitch` has one flag for each person in `frames`.
     """
-    touchlines = touchlines or [None] * len(frames)
+    off_pitch = off_pitch or [[False] * len(people) for people in frames]
     outside: dict[int, int] = defaultdict(int)
     votes: dict[int, dict[str, float]] = defaultdict(lambda: defaultdict(float))
     seen: dict[int, int] = defaultdict(int)
-    for people, line in zip(frames, touchlines):
-        for p in people:
+    for people, flags in zip(frames, off_pitch):
+        for p, off in zip(people, flags):
             votes[p.track][p.role] += p.conf
             seen[p.track] += 1
-            outside[p.track] += beyond(line, (p.box[0] + p.box[2]) / 2, p.box[3], margin)
+            outside[p.track] += off
     role = {t: max(v, key=v.get) for t, v in votes.items()}
     keep = {t for t, n in seen.items() if n >= min_frames and (role[t] == "referee" or outside[t] <= n / 2)}
     return [[Person(p.track, role[p.track], p.conf, p.box) for p in people if p.track in keep] for people in frames]
@@ -153,12 +154,11 @@ def pitch_outline(frame: np.ndarray, width: int = 480) -> np.ndarray | None:
     grass = cv2.inRange(cv2.cvtColor(small, cv2.COLOR_BGR2HSV), (30, 40, 40), (90, 255, 255))
     grass = cv2.morphologyEx(grass, cv2.MORPH_OPEN, np.ones((5, 5), np.uint8))
     shapes, _ = cv2.findContours(grass, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
-    if not shapes:
+    # White lines can cut the grass into pieces, so keep every large one, not only the largest.
+    large = [s for s in shapes if cv2.contourArea(s) > 0.02 * grass.size]
+    if sum(map(cv2.contourArea, large)) < 0.1 * grass.size:
         return None
-    largest = max(shapes, key=cv2.contourArea)
-    if cv2.contourArea(largest) < 0.1 * grass.size:
-        return None
-    return (cv2.convexHull(largest) / scale).astype(np.float32)
+    return (cv2.convexHull(np.concatenate(large)) / scale).astype(np.float32)
 
 
 def near_pitch(outline: np.ndarray | None, x: float, y: float, margin: float) -> bool:
