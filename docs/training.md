@@ -31,6 +31,7 @@ The data is downloaded and combined. Run these in order from **Terminal > Run Ta
 | v2 2. Train ball model | `.venv\Scripts\python pipeline\scripts\train.py ball_v2 --epochs 30` | up to about 2 h 45 min |
 | v2 3. Compare old and new models | `.venv\Scripts\python pipeline\scripts\evaluate.py --v2` | a few minutes |
 | v2 4. Run on my clips | `.venv\Scripts\python pipeline\scripts\predict.py clips --v2` | |
+| Run on my clips, v1 players with v2 ball | `.venv\Scripts\python pipeline\scripts\predict.py clips --mix` | |
 
 Times are estimates from a short trial. If training is interrupted, use the matching **v2 Resume** task. New weights,
 scores (`runs/results_test_v2.md`) and videos (`*_trained_v2.mp4`) never overwrite the first round.

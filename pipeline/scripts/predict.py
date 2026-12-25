@@ -93,8 +93,10 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("source", nargs="?", default="clips", help="a video, or a folder of videos")
     parser.add_argument("--config", default="configs/detector.yaml")
-    parser.add_argument("--pretrained", action="store_true", help="use the untrained baseline instead")
-    parser.add_argument("--v2", action="store_true", help="use the models trained with SoccerNet added")
+    which = parser.add_mutually_exclusive_group()
+    which.add_argument("--pretrained", action="store_true", help="use the untrained baseline instead")
+    which.add_argument("--v2", action="store_true", help="use the models trained with SoccerNet added")
+    which.add_argument("--mix", action="store_true", help="first players model with the v2 ball model")
     parser.add_argument("--conf", type=float, default=0.3)
     parser.add_argument("--ball-conf", type=float, default=0.2)
     parser.add_argument("--start", type=float, default=0.0, help="seconds into the clip")
@@ -115,8 +117,10 @@ def main() -> None:
         weights = train_dir / f"players{suffix}" / "weights" / "best.pt"
         if not weights.exists():
             raise SystemExit(f"no trained weights at {weights}. Train first, or pass --pretrained.")
-        ball_weights = train_dir / f"ball{suffix}" / "weights" / "best.pt"
-        players, tag = YOLO(weights), f"trained{suffix}"
+        ball_weights = train_dir / ("ball_v2" if args.mix else f"ball{suffix}") / "weights" / "best.pt"
+        if args.mix and not ball_weights.exists():
+            raise SystemExit(f"no trained weights at {ball_weights}. --mix needs the v2 ball model.")
+        players, tag = YOLO(weights), "trained_mix" if args.mix else f"trained{suffix}"
         ball = YOLO(ball_weights) if ball_weights.exists() else None
         if ball is None:
             print("no ball model yet, using the players model for the ball")
